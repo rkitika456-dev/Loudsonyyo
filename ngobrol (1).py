@@ -388,6 +388,15 @@ STATIC = {"/": (_INDEX, "text/html; charset=utf-8"),
           "/index.html": (_INDEX, "text/html; charset=utf-8"),
           "/shim.js": (_SHIM, "text/javascript; charset=utf-8")}
 
+# Use the maintained external web assets when present. This keeps the
+# existing embedded app as a portable fallback for standalone copies.
+WEB = {
+    "/": ("index.html", "text/html; charset=utf-8"),
+    "/index.html": ("index.html", "text/html; charset=utf-8"),
+    "/style.css": ("style.css", "text/css; charset=utf-8"),
+    "/app.js": ("app.js", "text/javascript; charset=utf-8"),
+}
+
 class H(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
     def log_message(self, *a): pass
@@ -420,6 +429,13 @@ class H(BaseHTTPRequestHandler):
             finally:
                 clients.discard(q)
             return
+        if u in WEB:
+            file_name, ctype = WEB[u]
+            try:
+                with open(os.path.join(DIR, file_name), "rb") as f:
+                    return self._send(200, f.read(), ctype)
+            except OSError:
+                pass
         s = STATIC.get(u)
         if not s: return self._send(404)
         self._send(200, s[0], s[1])

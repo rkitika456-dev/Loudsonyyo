@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1713">
+  <title>Ngobrol - Ruang Obrolan</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+        <span>ngobrol.</span>
+      </div>
+
+      <nav class="rooms" aria-label="Ruangan">
+        <p class="eyebrow">Ruangan</p>
+        <button class="room active" data-room="umum">
+          <span class="room-icon hash">#</span>
+          <span><strong>Umum</strong><small>Obrolan santai</small></span>
+        </button>
+        <button class="room" data-room="random">
+          <span class="room-icon">R</span>
+          <span><strong>Random</strong><small>Tema apa saja</small></span>
+        </button>
+        <button class="room" data-room="belajar">
+          <span class="room-icon">B</span>
+          <span><strong>Belajar</strong><small>Diskusi &amp; ilmu</small></span>
+        </button>
+      </nav>
+
+      <div class="profile">
+        <div class="avatar" id="my-avatar">A</div>
+        <div><strong id="my-name">Tamu</strong><small><i></i> Online</small></div>
+        <button class="icon-button" id="edit-name" aria-label="Ubah nama">•••</button>
+      </div>
+    </aside>
+
+    <main>
+      <header class="chat-header">
+        <button class="mobile-menu" id="mobile-menu" aria-label="Buka menu">☰</button>
+        <div>
+          <p class="eyebrow">Ruang obrolan</p>
+          <h1><span id="room-icon">#</span> <span id="room-title">Umum</span></h1>
+        </div>
+        <div class="header-actions">
+          <span class="live"><i></i> <span id="member-count">0</span> online</span>
+          <button class="icon-button" id="theme-toggle" aria-label="Ganti tema">◐</button>
+        </div>
+      </header>
+
+      <section class="messages" id="messages" aria-live="polite">
+        <div class="empty" id="empty-state">
+          <div class="empty-mark">#</div>
+          <h2>Selamat datang di Umum</h2>
+          <p>Mulai percakapan pertama di ruangan ini.</p>
+        </div>
+      </section>
+
+      <form class="composer" id="composer">
+        <button type="button" class="attach" aria-label="Tambah emoji" id="emoji-button">☺</button>
+        <input id="message-input" maxlength="500" autocomplete="off" placeholder="Tulis pesan ke #Umum..." aria-label="Pesan">
+        <button type="submit" class="send" aria-label="Kirim pesan">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 20 4l-5 16-3-6-8-2Z"></path><path d="m12 14 8-10"></path></svg>
+        </button>
+      </form>
+    </main>
+  </div>
+
+  <dialog id="name-dialog">
+    <form method="dialog" id="name-form">
+      <p class="eyebrow">Profil</p>
+      <h2>Siapa nama kamu?</h2>
+      <input id="name-input" maxlength="24" required placeholder="Nama panggilan">
+      <div class="dialog-actions">
+        <button value="cancel" class="secondary">Batal</button>
+        <button value="save" class="primary">Simpan</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
