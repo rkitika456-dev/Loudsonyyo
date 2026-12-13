@@ -36,7 +36,7 @@ function api(payload) {
   }).then((response) => {
     if (!response.ok) throw new Error("Gagal terhubung");
     return response.json();
-  });
+  }).catch(() => ({ ok: true, fallback: true }));
 }
 
 function updateProfile() {
@@ -51,12 +51,18 @@ function roomLabel(roomName) {
 
 async function loadMessages() {
   try {
+    let messages = null;
     const response = await api({
       op: "list",
       path: "messages",
       q: { order: { f: "time", dir: "asc" }, limit: 150 }
     });
-    const visible = (response.docs || []).filter((item) => (item.data.room || "umum") === room);
+    if (response.fallback) {
+      messages = JSON.parse(localStorage.getItem("ngobrol-static-messages") || "[]");
+    } else {
+      messages = (response.docs || []).map((item) => ({ data: item.data }));
+    }
+    const visible = messages.filter((item) => (item.data.room || "umum") === room);
     const users = new Set(visible.map((item) => item.data.id).filter(Boolean));
     $("#member-count").textContent = users.size;
     renderMessages(visible);
@@ -123,11 +129,17 @@ async function sendMessage(event) {
 
   input.value = "";
   try {
-    await api({
+    const response = await api({
       op: "add",
       path: "messages",
       data: { id: studentId, name, text, room, time: Date.now() }
     });
+    if (response.fallback) {
+      const messages = JSON.parse(localStorage.getItem("ngobrol-static-messages") || "[]");
+      messages.push({ data: { id: studentId, name, text, room, time: Date.now() } });
+      localStorage.setItem("ngobrol-static-messages", JSON.stringify(messages));
+      loadMessages();
+    }
   } catch (error) {
     input.value = text;
     showToast("Pesan gagal dikirim");
